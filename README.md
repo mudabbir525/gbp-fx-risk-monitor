@@ -58,7 +58,7 @@ Import the repository in Vercel. `vercel.json` already sets the output directory
 
 ## Tests
 
-22 tests cover each calculation against known values, parameter validation, the live-to-snapshot fallback, the CSV export and the HTTP endpoint.
+23 tests cover each calculation against known values, parameter validation, the live-to-snapshot fallback, the CSV export and the HTTP endpoint.
 
 ## Documentation
 
