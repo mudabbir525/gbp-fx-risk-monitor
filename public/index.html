@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GBP FX Risk Monitor</title>
+  <meta name="description" content="Live sterling exchange-rate risk dashboard: volatility, value at risk, drawdown and correlations, calculated by a Python API.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>GBP FX Risk Monitor</h1>
+      <p class="sub">How risky is holding sterling against other currencies? Rates from the European Central Bank, analysed by a Python API.</p>
+    </div>
+    <div id="badge" class="badge" role="status" aria-live="polite">Loading…</div>
+  </header>
+
+  <section class="controls" aria-label="Controls">
+    <fieldset>
+      <legend>Currencies</legend>
+      <div id="symbols" class="chips"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Period</legend>
+      <div id="periods" class="chips"></div>
+    </fieldset>
+    <a id="csv" class="btn" href="#">Download CSV</a>
+  </section>
+
+  <p id="error" class="error" hidden></p>
+
+  <main id="content" hidden>
+    <section class="cards" id="cards" aria-label="Headline figures"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Exchange rate</h2>
+        <label>Show <select id="pairSelect"></select></label>
+      </div>
+      <div class="chart"><canvas id="rateChart" aria-label="Exchange rate with moving averages"></canvas></div>
+    </section>
+
+    <section class="panel">
+      <h2>30-day rolling volatility (annualised)</h2>
+      <div class="chart short"><canvas id="volChart" aria-label="Rolling volatility"></canvas></div>
+    </section>
+
+    <section class="panel">
+      <h2>Risk table</h2>
+      <div class="scroll"><table id="riskTable"></table></div>
+      <p class="note">Value at risk (VaR) is the one-day loss that was exceeded on only 5% (or 1%) of days in the chosen period. Historical method.</p>
+    </section>
+
+    <section class="panel">
+      <h2>What could I lose in a day?</h2>
+      <label class="exposure">Sterling exposure per currency (£)
+        <input id="exposure" type="number" min="0" step="1000" value="100000">
+      </label>
+      <div class="scroll"><table id="exposureTable"></table></div>
+    </section>
+
+    <section class="panel" id="corrPanel">
+      <h2>Correlation of daily moves</h2>
+      <div id="corr" class="corr"></div>
+      <p class="note">Values near +1 mean two currencies tend to move together against sterling; near 0 means they move independently. Holding currencies that are not highly correlated spreads risk.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data: <a href="https://frankfurter.dev" rel="noopener">Frankfurter</a> (ECB reference rates). If the live feed is unreachable, the page uses a saved snapshot that a scheduled job refreshes daily. Not investment advice.</p>
+    <p><a href="https://github.com/mudabbir525/gbp-fx-risk-monitor" rel="noopener">Source code on GitHub</a></p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
