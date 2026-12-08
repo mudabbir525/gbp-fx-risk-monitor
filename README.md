@@ -2,7 +2,7 @@
 
 A web dashboard that shows how risky it is to hold sterling against other currencies. It pulls daily European Central Bank reference rates, calculates volatility, value at risk, drawdown and correlations in a Python API, and charts the results in the browser.
 
-**Live site:** LIVE_URL_PLACEHOLDER
+**Live site:** https://gbp-fx-risk-monitor.vercel.app
 
 [![tests](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 
