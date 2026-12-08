@@ -46,7 +46,7 @@ Refresh the saved data by hand with `python scripts/refresh_snapshot.py`.
 
 | Parameter | Meaning |
 |---|---|
-| `symbols` | comma-separated: USD, EUR, JPY, CHF, AUD, CAD |
+| `symbols` | comma-separated: USD, EUR, JPY, CHF, AUD, CAD, INR |
 | `days` | 60 to 1100 |
 | `format=csv` | return the rate series as CSV |
 

@@ -1,5 +1,5 @@
 (() => {
-  const SYMBOLS = ["USD", "EUR", "JPY", "CHF", "AUD", "CAD"];
+  const SYMBOLS = ["USD", "EUR", "JPY", "CHF", "AUD", "CAD", "INR"];
   const PERIODS = [["3M", 92], ["6M", 183], ["1Y", 365], ["3Y", 1095]];
   const state = { symbols: ["USD", "EUR", "JPY"], days: 365, focus: "USD", data: null };
   let rateChart, volChart;
@@ -7,7 +7,7 @@
   const $ = (id) => document.getElementById(id);
   const pct = (v, d = 2) => (v == null ? "n/a" : `${(v * 100).toFixed(d)}%`);
   const signed = (v) => (v == null ? "n/a" : `${v >= 0 ? "+" : ""}${(v * 100).toFixed(2)}%`);
-  const rate = (sym, v) => v.toFixed(sym === "JPY" ? 2 : 4);
+  const rate = (sym, v) => v.toFixed(sym === "JPY" || sym === "INR" ? 2 : 4);
   const gbp = (v) => "£" + Math.round(v).toLocaleString("en-GB");
 
   function chips(container, items, isOn, onClick) {

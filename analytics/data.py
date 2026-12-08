@@ -10,7 +10,7 @@ from typing import Optional
 
 BASE_URL = "https://api.frankfurter.dev/v1"
 SNAPSHOT_PATH = Path(__file__).resolve().parents[1] / "data" / "snapshot.json"
-SUPPORTED = ["USD", "EUR", "JPY", "CHF", "AUD", "CAD"]
+SUPPORTED = ["USD", "EUR", "JPY", "CHF", "AUD", "CAD", "INR"]
 BASE = "GBP"
 TIMEOUT = 6
 

@@ -94,3 +94,10 @@ def test_http_endpoint_csv(server):
     resp = urlopen(f"{server}/api/analytics?format=csv&symbols=USD&days=90")
     assert resp.headers["Content-Type"].startswith("text/csv")
     assert resp.read().decode().startswith("date,GBPUSD")
+
+
+def test_inr_is_supported_and_plausible():
+    def failing(*a, **k):
+        raise data.DataUnavailable("offline")
+    p = service.build_response(365, ["INR"], fetcher=failing)
+    assert p["pairs"]["INR"]["metrics"]["latest"] > 50
