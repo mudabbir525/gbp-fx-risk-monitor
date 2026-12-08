@@ -1,0 +1,9 @@
+{
+  "outputDirectory": "public",
+  "functions": {
+    "api/analytics.py": {
+      "includeFiles": "{analytics,data}/**",
+      "maxDuration": 15
+    }
+  }
+}
